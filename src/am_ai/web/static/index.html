@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>am-ai · STL analyzer</title>
+  <link rel="stylesheet" href="/static/style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <header>
+    <h1>am-ai</h1>
+    <p class="tagline">Additive manufacturing analyzer</p>
+  </header>
+
+  <main>
+    <section id="drop-zone" class="drop-zone">
+      <div class="drop-content">
+        <p class="drop-prompt">Drop an <strong>.stl</strong> file here</p>
+        <p class="drop-or">or</p>
+        <label class="file-button">
+          Choose file
+          <input type="file" id="file-input" accept=".stl,.obj,.ply" hidden />
+        </label>
+      </div>
+    </section>
+
+    <section id="results" class="results hidden">
+      <div id="viewer-container" class="viewer"></div>
+      <aside id="stats-panel" class="stats">
+        <h2 id="filename"></h2>
+        <dl id="stats-list"></dl>
+        <div id="warnings"></div>
+      </aside>
+    </section>
+
+    <section id="error" class="error hidden"></section>
+  </main>
+
+  <script type="module" src="/static/app.js"></script>
+</body>
+</html>

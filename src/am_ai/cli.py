@@ -61,6 +61,18 @@ def cmd_analyze(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_serve(args: argparse.Namespace) -> int:
+    import uvicorn
+
+    uvicorn.run(
+        "am_ai.web.app:app",
+        host=args.host,
+        port=args.port,
+        reload=args.reload,
+    )
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="am-ai", description="AI tooling for additive manufacturing")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -81,6 +93,13 @@ def build_parser() -> argparse.ArgumentParser:
         help="Bed size in mm; warns if mesh does not fit",
     )
     analyze.set_defaults(func=cmd_analyze)
+
+    serve = sub.add_parser("serve", help="Run the local web app")
+    serve.add_argument("--host", default="127.0.0.1")
+    serve.add_argument("--port", type=int, default=8000)
+    serve.add_argument("--reload", action="store_true", help="Enable auto-reload (dev mode)")
+    serve.set_defaults(func=cmd_serve)
+
     return parser
 
 
